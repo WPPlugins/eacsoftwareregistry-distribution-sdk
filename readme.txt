@@ -1,10 +1,10 @@
 === {eac}SoftwareRegistry Distribution SDK ===
 Plugin URI:         https://swregistry.earthasylum.com/software-registry-sdk/
 Author:             [EarthAsylum Consulting](https://www.earthasylum.com)
-Stable tag:         1.0.1
-Last Updated:       14-Jul-2022
+Stable tag:         1.0.2
+Last Updated:       28-Aug-2022
 Requires at least:  5.5.0
-Tested up to:       6.0.0
+Tested up to:       6.0
 Requires PHP:       7.2
 Contributors:       kevinburkholder
 License:            GPLv3 or later
@@ -356,9 +356,27 @@ see:
 
 == Installation ==
 
-Installation of this plugin can be managed through WordPress on the 'Plugins' page » 'Add New' » 'Upload Plugin' and then selecting the eacSoftwareRegistry_Distribution_SDK.zip file from your computer. You can also install the plugin manually by extracting the file and uploading the 'eacSoftwareRegistry_Distribution_SDK' folder to the 'wp-content/plugins' folder on your WordPress server.
+*This plugin is an extension plugin for and requires installation and registration of [{eac}SoftwareRegistry](https://swregistry.earthasylum.com/).*
+
+= Automatic Plugin Installation =
+
+This plugin is available from the WordPress Plugin Directory and can be installed from the the 'Plugins' page » 'Add New' and search for 'EarthAsylum'. Click the plugin's 'Install' button. Once installed, click 'Activate'.
+
+See [Managing Plugins -> Automatic Plugin Installation](https://wordpress.org/support/article/managing-plugins/#automatic-plugin-installation-1)
+
+= Upload via WordPress Dashboard =
+
+Installation of this plugin can be managed from the WordPress Dashboard » 'Plugins' » 'Add New' page by clicking the 'Upload Plugin' button, then selecting the eacsoftwareregistry-distribution-sdk.zip file from your computer.
 
 See [Managing Plugins -> Upload via WordPress Admin](https://wordpress.org/support/article/managing-plugins/#upload-via-wordpress-admin)
+
+= Manual Plugin Installation =
+
+You can install the plugin manually by extracting the eacsoftwareregistry-distribution-sdk.zip file and uploading the 'eacsoftwareregistry-distribution-sdk' folder to the 'wp-content/plugins' folder on your WordPress server.
+
+See [Managing Plugins -> Manual Plugin Installation](https://wordpress.org/support/article/managing-plugins/#manual-plugin-installation-1)
+
+= Settings =
 
 Options for this extension will be added to the *Software Registry » Settings » Distribution* tab.
 
@@ -396,6 +414,11 @@ You should receive a copy of the GNU General Public License along with this prog
 
 
 == Changelog ==
+
+= Version 1.0.2 – August 28, 2022 =
+
++	Updated to / Requires {eac}Doojigger 1.1.5
++	Added 'Settings', 'Docs' and 'Support' links on plugins page.
 
 = Version 1.0.1 – July 14, 2022 =
 
