@@ -1,8 +1,8 @@
 === {eac}SoftwareRegistry Distribution SDK ===
 Plugin URI:         https://swregistry.earthasylum.com/software-registry-sdk/
 Author:             [EarthAsylum Consulting](https://www.earthasylum.com)
-Stable tag:         1.0.2
-Last Updated:       28-Aug-2022
+Stable tag:         1.0.3
+Last Updated:       10-Sep-2022
 Requires at least:  5.5.0
 Tested up to:       6.0
 Requires PHP:       7.2
@@ -78,6 +78,7 @@ API parameters are passed as an array:
         'registry_address'      => 'Street\n City St Zip',          //   registrant's full address (textarea)
         'registry_phone'        => 'nnnnnnnnnn',                    //   registrant's phone
         'registry_product'      => 'productId',                     // * your product name/id ((your_productid))
+        'registry_title'        => 'Product Title',                 //   your product title
         'registry_description'  => 'Product Description',           //   your product description
         'registry_version'      => 'M.m.p',                         //   your product version
         'registry_license'      => 'Lx',                            //   'L1'(Lite), 'L2'(Basic), 'L3'(Standard), 'L4'(Professional), 'L5'(Enterprise), 'LD'(Developer)
@@ -162,6 +163,7 @@ The API response is a standard object. status->code is an http status, 200 indic
         'registry_address'      -> string,
         'registry_phone'        -> string,
         'registry_product'      -> string,
+        'registry_title'        -> string,
         'registry_description'  -> string,
         'registry_version'      -> string,
         'registry_license'      -> string,
@@ -356,17 +358,17 @@ see:
 
 == Installation ==
 
-*This plugin is an extension plugin for and requires installation and registration of [{eac}SoftwareRegistry](https://swregistry.earthasylum.com/).*
+**{eac}SoftwareRegistry Distribution SDK** is an extension plugin to and requires installation and registration of [{eac}SoftwareRegistry](https://swregistry.earthasylum.com/).*
 
 = Automatic Plugin Installation =
 
-This plugin is available from the WordPress Plugin Directory and can be installed from the the 'Plugins' page » 'Add New' and search for 'EarthAsylum'. Click the plugin's 'Install' button. Once installed, click 'Activate'.
+This plugin is available from the [WordPress Plugin Repository](https://wordpress.org/plugins/search/earthasylum/) and can be installed from the WordPress Dashboard » *Plugins* » *Add New* page. Search for 'EarthAsylum', click the plugin's [Install] button and, once installed, click [Activate].
 
 See [Managing Plugins -> Automatic Plugin Installation](https://wordpress.org/support/article/managing-plugins/#automatic-plugin-installation-1)
 
 = Upload via WordPress Dashboard =
 
-Installation of this plugin can be managed from the WordPress Dashboard » 'Plugins' » 'Add New' page by clicking the 'Upload Plugin' button, then selecting the eacsoftwareregistry-distribution-sdk.zip file from your computer.
+Installation of this plugin can be managed from the WordPress Dashboard » *Plugins* » *Add New* page. Click the [Upload Plugin] button, then select the eacsoftwareregistry-distribution-sdk.zip file from your computer.
 
 See [Managing Plugins -> Upload via WordPress Admin](https://wordpress.org/support/article/managing-plugins/#upload-via-wordpress-admin)
 
@@ -415,9 +417,13 @@ You should receive a copy of the GNU General Public License along with this prog
 
 == Changelog ==
 
+= Version 1.0.3 – September 10, 2022 =
+
++	Fix validation attributes on input fields.
+
 = Version 1.0.2 – August 28, 2022 =
 
-+	Updated to / Requires {eac}Doojigger 1.1.5
++	Updated to / Requires {eac}Doojigger 1.2.0
 +	Added 'Settings', 'Docs' and 'Support' links on plugins page.
 
 = Version 1.0.1 – July 14, 2022 =

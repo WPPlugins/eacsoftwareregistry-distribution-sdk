@@ -52,13 +52,13 @@ class eacSoftwareRegistry_distribution_SDK extends \EarthAsylumConsulting\abstra
 											'type'		=> 	'text',
 											'label'		=> 	'Product Code',
 											'info'		=> 	'The exact name of the product as it is to be registered. (following PHP naming rules)',
-											'attributes'=>	["pattern='[a-zA-Z0-9_\x7f-\xff]*'"]
+											'attributes'=>	['required=required',"pattern='[a-zA-Z0-9_\x7f-\xff]*'"]
 										),
 						'_distribute_namespace'	=> array(
 											'type'		=> 	'text',
 											'label'		=> 	'PHP Namespace',
 											'info'		=> 	'The PHP namespace you\'re using for your product. (following PHP naming rules)',
-											'attributes'=>	["pattern='[a-zA-Z0-9_\x7f-\xff]*'"]
+											'attributes'=>	['required=required',"pattern='[a-zA-Z0-9_\x7f-\xff]*'"]
 										),
 						'_distribute_type'		=> array(
 											'type'		=> 	'checkbox',
