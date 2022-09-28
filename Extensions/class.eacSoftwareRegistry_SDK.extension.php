@@ -13,12 +13,20 @@ namespace EarthAsylumConsulting\Extensions;
 
 class eacSoftwareRegistry_distribution_SDK extends \EarthAsylumConsulting\abstract_extension
 {
+	/**
+ 	 * @trait methods for plugin upgrade notice
+ 	 */
+	use \EarthAsylumConsulting\Traits\plugin_update_notice;
+
+	/**
+ 	 * @trait methods for creating zip archive
+ 	 */
 	use \EarthAsylumConsulting\Traits\zipArchive;
 
 	/**
 	 * @var string extension version
 	 */
-	const VERSION	= '22.0714.1';
+	const VERSION	= '22.0918.1';
 
 
 	/**
@@ -29,6 +37,9 @@ class eacSoftwareRegistry_distribution_SDK extends \EarthAsylumConsulting\abstra
 	 */
 	public function __construct($plugin)
 	{
+		// set update_plugin_file to enable upgrade notice on the WordPress plugins screen
+		$this->update_plugin_file = dirname(__DIR__).'/eacSoftwareRegistry_Distribution_SDK.php';
+
 		parent::__construct($plugin, self::ALLOW_ADMIN|self::ONLY_ADMIN);
 
 		/* Register this extension with [group name, tab name] and settings array */
@@ -52,13 +63,13 @@ class eacSoftwareRegistry_distribution_SDK extends \EarthAsylumConsulting\abstra
 											'type'		=> 	'text',
 											'label'		=> 	'Product Code',
 											'info'		=> 	'The exact name of the product as it is to be registered. (following PHP naming rules)',
-											'attributes'=>	['required=required',"pattern='[a-zA-Z0-9_\x7f-\xff]*'"]
+											'attributes'=>	['required=required',"pattern='[a-zA-Z0-9_\\x7f-\\xff]*'"]
 										),
 						'_distribute_namespace'	=> array(
 											'type'		=> 	'text',
 											'label'		=> 	'PHP Namespace',
 											'info'		=> 	'The PHP namespace you\'re using for your product. (following PHP naming rules)',
-											'attributes'=>	['required=required',"pattern='[a-zA-Z0-9_\x7f-\xff]*'"]
+											'attributes'=>	['required=required',"pattern='[a-zA-Z0-9_\\x7f-\\xff]*'"]
 										),
 						'_distribute_type'		=> array(
 											'type'		=> 	'checkbox',

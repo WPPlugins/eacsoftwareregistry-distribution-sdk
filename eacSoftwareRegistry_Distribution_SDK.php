@@ -12,7 +12,7 @@
  * @wordpress-plugin
  * Plugin Name:	        {eac}SoftwareRegistry Distribution SDK
  * Description:	        Software Registration Server Distribution SDK - generate custom PHP packages that can be include in your project to register your product with your registration server.
- * Version:	            1.0.3
+ * Version:	            1.0.4
  * Requires at least:   5.5.0
  * Tested up to:        6.0
  * Requires PHP:        7.2
@@ -64,9 +64,9 @@ class eacSoftwareRegistry_Distribution_SDK
 				{
 					return array_merge(
 						[
-							eacSoftwareRegistry::getSettingsLink($pluginData['Name'],'distribution'),
-							eacSoftwareRegistry::getDocumentationLink($pluginData['Name'],$pluginData['slug']),
-							eacSoftwareRegistry::getSupportLink($pluginData['Name'],$pluginData['slug']),
+							'settings'		=> eacSoftwareRegistry::getSettingsLink($pluginData,'distribution'),
+							'documentation'	=> eacSoftwareRegistry::getDocumentationLink($pluginData),
+							'support'		=> eacSoftwareRegistry::getSupportLink($pluginData),
 						],
 						$pluginLinks
 					);

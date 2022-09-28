@@ -1,8 +1,8 @@
 === {eac}SoftwareRegistry Distribution SDK ===
 Plugin URI:         https://swregistry.earthasylum.com/software-registry-sdk/
 Author:             [EarthAsylum Consulting](https://www.earthasylum.com)
-Stable tag:         1.0.3
-Last Updated:       10-Sep-2022
+Stable tag:         1.0.4
+Last Updated:       24-Sep-2022
 Requires at least:  5.5.0
 Tested up to:       6.0
 Requires PHP:       7.2
@@ -417,6 +417,12 @@ You should receive a copy of the GNU General Public License along with this prog
 
 == Changelog ==
 
+= Version 1.0.4 – September 24, 2022 =
+
++	Fixed potential PHP notice on load (plugin_action_links_).
++   Added upgrade notice trait for plugins page.
++	Fixed pattern attribute.
+
 = Version 1.0.3 – September 10, 2022 =
 
 +	Fix validation attributes on input fields.
@@ -435,3 +441,9 @@ You should receive a copy of the GNU General Public License along with this prog
 
 +   Initial public release.
 
+
+== Upgrade Notice ==
+
+= 1.0.4 =
+
+This version requires {eac}SoftwareRegistry v1.1.0+
