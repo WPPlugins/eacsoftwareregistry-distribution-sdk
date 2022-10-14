@@ -207,27 +207,33 @@ trait softwareregistry_interface
 		// get the current registration transient
 		$currentRegistry = $this->getRegistrationCache();
 
-		// from the remote registration server
-		if (!empty($registrationValues))
+		for ($x = 1; $x <= 3; $x++)
 		{
-			$apiParams = array_merge( ['registry_key' => $registrationKey], $registrationValues );
-			$response = $this->registryApiRequest('revise', $apiParams);
-		}
-		else
-		{
-			$response = $this->registryApiRequest('verify', ['registry_key' => $registrationKey]);
-		}
-
-		if ($this->is_api_error($response))
-		{
-			if ($response->error->code != '410' && $currentRegistry) {
-				return $currentRegistry;
+			// from the remote registration server
+			if (!empty($registrationValues))
+			{
+				$apiParams = array_merge( ['registry_key' => $registrationKey], $registrationValues );
+				$response = $this->registryApiRequest('revise', $apiParams);
 			}
-			// registration not found (deleted from server)
-			$this->purgeRegistrationCache();
-			return $response;
-		}
+			else
+			{
+				$response = $this->registryApiRequest('verify', ['registry_key' => $registrationKey]);
+			}
 
+			if ($this->is_api_error($response))
+			{
+				if ($response->error->code == '408') {
+					usleep(2500);
+					continue;
+				}
+				if ($response->error->code != '410' && $currentRegistry) {
+					return $currentRegistry;
+				}
+				// registration not found (deleted from server)
+				$this->purgeRegistrationCache();
+				return $response;
+			}
+		}
 		return $response;
 	}
 

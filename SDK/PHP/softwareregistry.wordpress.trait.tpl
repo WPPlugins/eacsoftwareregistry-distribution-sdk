@@ -319,7 +319,7 @@ trait softwareregistry_wordpress
 
 
 	/**
-	 * main_site() when netork-enabled
+	 * main_site() when network-enabled
 	 *
 	 * @return	bool
 	 */
@@ -342,7 +342,7 @@ trait softwareregistry_wordpress
 
 
 	/**
-	 * is plugin netork-enabled
+	 * is plugin network-enabled
 	 *
 	 * @return	bool
 	 */
