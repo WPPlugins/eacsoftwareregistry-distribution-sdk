@@ -188,7 +188,7 @@ trait softwareregistry_interface
 			}
 		}
 
-		return (empty($currentRegistry)) ? null : $currentRegistry;
+		return ( empty($currentRegistry) || $this->is_api_error($currentRegistry) ) ? null : $currentRegistry;
 	}
 
 
@@ -233,6 +233,8 @@ trait softwareregistry_interface
 				$this->purgeRegistrationCache();
 				return $response;
 			}
+
+			break;
 		}
 		return $response;
 	}
@@ -306,7 +308,7 @@ trait softwareregistry_interface
 
 		$request = [
 			'method' 		=> $method,
-			'timeout' 		=> 10,
+			'timeout' 		=> 6,
 			'redirection' 	=> 5,
 			'sslverify' 	=> false,
 		];

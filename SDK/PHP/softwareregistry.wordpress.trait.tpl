@@ -358,9 +358,9 @@ trait softwareregistry_wordpress
 			else
 			{
 				$slug = explode('/', str_replace(WP_PLUGIN_DIR . '/', '', __DIR__))[0];
-				$slug = "{$slug}/{$slug}.php"; // this could be wrong
+				$slug = "{$slug}/".self::SOFTWARE_REGISTRY_PRODUCTID.".php"; // this could be wrong
 				$plugins = \get_site_option( 'active_sitewide_plugins' );
-				$is_network_enabled =  (!empty( $slug ) && isset( $plugins[ $slug ] ));
+				$is_network_enabled =  (isset( $plugins[ $slug ] ));
     		}
     	}
 		return $is_network_enabled;

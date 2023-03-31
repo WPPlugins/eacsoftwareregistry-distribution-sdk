@@ -12,9 +12,9 @@
  * @wordpress-plugin
  * Plugin Name:	        {eac}SoftwareRegistry Distribution SDK
  * Description:	        Software Registration Server Distribution SDK - generate custom PHP packages that can be include in your project to register your product with your registration server.
- * Version:	            1.0.5
+ * Version:	            1.0.6
  * Requires at least:   5.5.0
- * Tested up to:        6.0
+ * Tested up to:        6.2
  * Requires PHP:        7.2
  * Plugin URI:        	https://swregistry.earthasylum.com/software-registry-sdk/
  * Author:				EarthAsylum Consulting
@@ -51,28 +51,34 @@ class eacSoftwareRegistry_Distribution_SDK
 		 */
 		add_filter( 'eacSoftwareRegistry_load_extensions',	function($extensionDirectories)
 			{
+				/*
+    			 * Enable update notice (self hosted or wp hosted)
+    			 */
+				eacSoftwareRegistry::loadPluginUpdater(__FILE__,'wp');
+
+				/*
+    			 * Add links on plugins page
+    			 */
+				add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ),function($pluginLinks, $pluginFile, $pluginData)
+					{
+						return array_merge(
+							[
+								'settings'		=> eacSoftwareRegistry::getSettingsLink($pluginData,'distribution'),
+								'documentation'	=> eacSoftwareRegistry::getDocumentationLink($pluginData),
+								'support'		=> eacSoftwareRegistry::getSupportLink($pluginData),
+							],
+							$pluginLinks
+						);
+					},20,3
+				);
+
+				/*
+    			 * Add our extension to load
+    			 */
 				$extensionDirectories[ plugin_basename( __FILE__ ) ] = [plugin_dir_path( __FILE__ )];
 				return $extensionDirectories;
 			}
 		);
-		/*
-		 * on plugin_action_links_ filter, add 'Settings' link
-		 */
-		if (is_admin() && class_exists('\EarthAsylumConsulting\eacSoftwareRegistry'))
-		{
-			add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ),function($pluginLinks, $pluginFile, $pluginData)
-				{
-					return array_merge(
-						[
-							'settings'		=> eacSoftwareRegistry::getSettingsLink($pluginData,'distribution'),
-							'documentation'	=> eacSoftwareRegistry::getDocumentationLink($pluginData),
-							'support'		=> eacSoftwareRegistry::getSupportLink($pluginData),
-						],
-						$pluginLinks
-					);
-				},20,3
-			);
-		}
 	}
 }
 new \EarthAsylumConsulting\eacSoftwareRegistry_Distribution_SDK();

@@ -1,10 +1,10 @@
 === {eac}SoftwareRegistry Distribution SDK ===
 Plugin URI:         https://swregistry.earthasylum.com/software-registry-sdk/
 Author:             [EarthAsylum Consulting](https://www.earthasylum.com)
-Stable tag:         1.0.5
-Last Updated:       14-Oct-2022
+Stable tag:         1.0.6
+Last Updated:       15-Nov-2022
 Requires at least:  5.5.0
-Tested up to:       6.0
+Tested up to:       6.2
 Requires PHP:       7.2
 Contributors:       kevinburkholder
 License:            GPLv3 or later
@@ -417,8 +417,18 @@ You should receive a copy of the GNU General Public License along with this prog
 
 == Changelog ==
 
-= Version 1.0.5 – October 13, 2022 =
+= Version 1.0.6 – November 15, 2022 =
 
++	Updated for {eac}SoftwareRegistry v1.2 and {eac}Doojigger v2.0.
++	Uses 'options_settings_page' action to register options.
++	Moved plugin_action_links_ hook to eacSoftwareRegistry_load_extensions filter.
++	Improved plugin loader and updater.
+
+= Version 1.0.5 – October 23, 2022 =
+
++	Fixed slug name in WordPress trait.
++	Fix potential PHP notice in interface.trait on registry api error.
++	Lowered API timeout to 6 seconds.
 +	Added API retry on http status 408.
 
 = Version 1.0.4 – September 24, 2022 =
@@ -448,6 +458,6 @@ You should receive a copy of the GNU General Public License along with this prog
 
 == Upgrade Notice ==
 
-= 1.0.5 =
+= 1.0.6 =
 
-This version requires {eac}SoftwareRegistry v1.1.0+
+This version requires {eac}SoftwareRegistry v1.2+

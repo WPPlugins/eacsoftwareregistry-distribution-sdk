@@ -2,7 +2,7 @@
 namespace EarthAsylumConsulting\Extensions;
 
 /**
- * EarthAsylum Consulting {eac} Software Registration Distribution SDK
+ * EarthAsylum Consulting {eac} Software Registration Server - Distribution SDK
  *
  * @category	WordPress Plugin
  * @package		{eac}SoftwareRegistry
@@ -21,12 +21,12 @@ class eacSoftwareRegistry_distribution_SDK extends \EarthAsylumConsulting\abstra
 	/**
  	 * @trait methods for creating zip archive
  	 */
-	use \EarthAsylumConsulting\Traits\zipArchive;
+	use \EarthAsylumConsulting\Traits\zip_archive;
 
 	/**
 	 * @var string extension version
 	 */
-	const VERSION	= '22.0918.1';
+	const VERSION	= '22.1115.1';
 
 
 	/**
@@ -37,117 +37,120 @@ class eacSoftwareRegistry_distribution_SDK extends \EarthAsylumConsulting\abstra
 	 */
 	public function __construct($plugin)
 	{
-		// set update_plugin_file to enable upgrade notice on the WordPress plugins screen
-		$this->update_plugin_file = dirname(__DIR__).'/eacSoftwareRegistry_Distribution_SDK.php';
-
 		parent::__construct($plugin, self::ALLOW_ADMIN|self::ONLY_ADMIN);
 
-		/* Register this extension with [group name, tab name] and settings array */
-		$this->registerExtension( false );
-
-		if ($this->plugin->isSettingsPage())
+		if ($this->is_admin())
 		{
-			$root = EAC_SOFTWARE_REGISTRY_SDK.'/SDK/distributions';
-			if (is_dir($root) && is_writable($root))
-			{
-				$this->registerExtensionOptions( ['Create Registration Package', 'distribution' ],
-					[
-						'_distribute_display'	=> array(
-											'type'		=> 	'display',
-											'label'		=> 	'<span class="dashicons dashicons-info-outline"></span>',
-											'default'	=>	'Using the PHP Software Registry distribution SDK, '.
-															'we can generate a custom PHP package that you can include in your project to register your product with your registration server. '.
-															'In many cases, only a small amount of code will need to be added to your project with this package.',
-										),
-						'_distribute_product'	=> array(
-											'type'		=> 	'text',
-											'label'		=> 	'Product Code',
-											'info'		=> 	'The exact name of the product as it is to be registered. (following PHP naming rules)',
-											'attributes'=>	['required=required',"pattern='[a-zA-Z0-9_\\x7f-\\xff]*'"]
-										),
-						'_distribute_namespace'	=> array(
-											'type'		=> 	'text',
-											'label'		=> 	'PHP Namespace',
-											'info'		=> 	'The PHP namespace you\'re using for your product. (following PHP naming rules)',
-											'attributes'=>	['required=required',"pattern='[a-zA-Z0-9_\\x7f-\\xff]*'"]
-										),
-						'_distribute_type'		=> array(
-											'type'		=> 	'checkbox',
-											'label'		=> 	'Product Type',
-											'options'	=>	['WordPress'],
-											'info'		=> 	'Check if this is a WordPress distribution (WordPress plugin, etc.).',
-										),
-						'_create_distribution'	=> array(
-											'type'		=> 	'button',
-											'label'		=> 	'Create Distribution',
-											'default'	=> 	'Create',
-											'info'		=> 	'Creates a custom distribution for your product.',
-										)
-					]
-				);
-
-				$suffix		= (class_exists( '\ZipArchive' )) ? '_registration.zip' : '_registration';
-				$packages 	= (class_exists( '\ZipArchive' )) ? glob($root.'/*'.$suffix) : glob($root.'/*'.$suffix,GLOB_ONLYDIR);
-				if (! empty($packages)) {
-					usort($packages,function($file1, $file2)
-						{
-							return filemtime($file1) < filemtime($file2);
-						}
-					);
-					$downloads = [];
-					foreach ($packages as $file) {
-						$fdate = wp_date($this->plugin->date_time_format,filemtime($file));
-						$file = str_replace($_SERVER['DOCUMENT_ROOT'],'',$file);
-						$downloads[ '_'.basename($file,$suffix) ] = array(
-											'type'		=> 	'display',
-											'label'		=> 	basename($file,$suffix),
-											'default'	=> 	(class_exists( '\ZipArchive' ))
-															? "<a href='{$file}' download='".basename($file)."'>".basename($file)."</a>"
-															: '...'.str_replace(WP_PLUGIN_DIR,'',$root.'/'.basename($file)),
-											'info'		=> 'Download the registration package for '.basename($file,$suffix). ' created '.$fdate,
-										);
-					}
-					$downloads[ '_dl_display']	= array(
-											'type'		=> 	'display',
-											'label'		=> 	'<span class="dashicons dashicons-info-outline"></span>',
-											'default'	=>	"After downloading (and extracting) your distribution file, ".
-															"move the folder to your project and see the package readme.txt file for implementation instructions. ",
-										);
-					$this->registerExtensionOptions( ['Download Registration Package', 'distribution' ], $downloads );
-				}
-
-				$this->add_filter( 'options_form_post__create_distribution', 	array($this, 'form_request_create_distribution'), 10, 4 );
-			}
-			else
-			{
-				$this->registerExtensionOptions( ['Create Registration Package', 'distribution' ],
-					[
-						'_distribute_display'	=> array(
-											'type'		=> 	'display',
-											'label'		=> 	'<span class="dashicons dashicons-info-outline"></span>',
-											'default'	=>	'Unable to use the Software Registry distribution SDK '.
-															'to generate a custom registration package because we do not have write access to the SDK folder.'
-										),
-					]
-				);
-			}
+			$this->registerExtension( false );
+			// Register plugin options when needed
+			$this->add_action( "options_settings_page", array($this, 'admin_options_settings') );
 		}
 	}
 
 
 	/**
-	 * Add filters and actions - called from main plugin
+	 * register options on options_settings_page
 	 *
-	 * @return	void
+	 * @access public
+	 * @return void
 	 */
-	public function addActionsAndFilters()
+	public function admin_options_settings()
 	{
-		if ($this->plugin->isSettingsPage('distribution'))
+		$root = EAC_SOFTWARE_REGISTRY_SDK.'/SDK/distributions';
+		if (is_dir($root) && is_writable($root))
 		{
-			\add_action('admin_print_styles', 	function(){
-				echo "<style type='text/css'>#option_submit {display: none;}</style>\n";
-			}, 99 );
+			$this->registerExtensionOptions( ['Create Registration Package', 'distribution' ],
+				[
+					'_distribute_display'	=> array(
+										'type'		=> 	'display',
+										'label'		=> 	'<span class="dashicons dashicons-info-outline"></span>',
+										'default'	=>	'Using the PHP Software Registry distribution SDK, '.
+														'we can generate a custom PHP package that you can include in your project to register your product with your registration server. '.
+														'In many cases, only a small amount of code will need to be added to your project with this package.',
+									),
+					'_distribute_product'	=> array(
+										'type'		=> 	'text',
+										'label'		=> 	'Product Code',
+										'info'		=> 	'The exact name of the product as it is to be registered. (following PHP naming rules)',
+										'attributes'=>	['required=required',"pattern='[a-zA-Z0-9_\\x7f-\\xff]*'"]
+									),
+					'_distribute_namespace'	=> array(
+										'type'		=> 	'text',
+										'label'		=> 	'PHP Namespace',
+										'info'		=> 	'The PHP namespace you\'re using for your product. (following PHP naming rules)',
+										'attributes'=>	['required=required',"pattern='[a-zA-Z0-9_\\x7f-\\xff]*'"]
+									),
+					'_distribute_type'		=> array(
+										'type'		=> 	'checkbox',
+										'label'		=> 	'Product Type',
+										'options'	=>	['WordPress'],
+										'info'		=> 	'Check if this is a WordPress distribution (WordPress plugin, etc.).',
+									),
+					'_create_distribution'	=> array(
+										'type'		=> 	'button',
+										'label'		=> 	'Create Distribution',
+										'default'	=> 	'Create',
+										'info'		=> 	'Creates a custom distribution for your product.',
+									)
+				]
+			);
+
+			$suffix		= (class_exists( '\ZipArchive' )) ? '_registration.zip' : '_registration';
+			$packages 	= (class_exists( '\ZipArchive' )) ? glob($root.'/*'.$suffix) : glob($root.'/*'.$suffix,GLOB_ONLYDIR);
+			if (! empty($packages)) {
+				usort($packages,function($file1, $file2)
+					{
+						return filemtime($file1) < filemtime($file2);
+					}
+				);
+				$downloads = [];
+				foreach ($packages as $file) {
+					$fdate = wp_date($this->plugin->date_time_format,filemtime($file));
+					$file = str_replace($_SERVER['DOCUMENT_ROOT'],'',$file);
+					$downloads[ '_'.basename($file,$suffix) ] = array(
+										'type'		=> 	'display',
+										'label'		=> 	basename($file,$suffix),
+										'default'	=> 	(class_exists( '\ZipArchive' ))
+														? "<a href='{$file}' download='".basename($file)."'>".basename($file)."</a>"
+														: '...'.str_replace(WP_PLUGIN_DIR,'',$root.'/'.basename($file)),
+										'info'		=> 'Download the registration package for '.basename($file,$suffix). ' created '.$fdate,
+									);
+				}
+				$downloads[ '_dl_display']	= array(
+										'type'		=> 	'display',
+										'label'		=> 	'<span class="dashicons dashicons-info-outline"></span>',
+										'default'	=>	"After downloading (and extracting) your distribution file, ".
+														"move the folder to your project and see the package readme.txt file for implementation instructions. ",
+									);
+				$this->registerExtensionOptions( ['Download Registration Package', 'distribution' ], $downloads );
+			}
+
+			$this->add_filter( 'options_form_post__create_distribution', 	array($this, 'form_request_create_distribution'), 10, 4 );
 		}
+		else
+		{
+			$this->registerExtensionOptions( ['Create Registration Package', 'distribution' ],
+				[
+					'_distribute_display'	=> array(
+										'type'		=> 	'display',
+										'label'		=> 	'<span class="dashicons dashicons-info-outline"></span>',
+										'default'	=>	'Unable to use the Software Registry distribution SDK '.
+														'to generate a custom registration package because we do not have write access to the SDK folder.'
+									),
+				]
+			);
+		}
+
+		// hide submit button
+		$this->registerExtensionOptions( 'Create Registration Package',
+			[
+				'_btnSubmitOptions'		=> array(
+										'type'		=> 	'hidden',
+										'label'		=> 	'submit',
+										'default'	=> 	'',
+									),
+			]
+		);
 	}
 
 
@@ -299,7 +302,7 @@ class eacSoftwareRegistry_distribution_SDK extends \EarthAsylumConsulting\abstra
 			);
 			file_put_contents($fileName, $contents);
 
-			if ($this->createZip($dirName,$dirName.'.zip',true)) {
+			if ($this->zip_archive_create($dirName,$dirName.'.zip',true)) {
 				rmdir($dirName);
 			}
 
