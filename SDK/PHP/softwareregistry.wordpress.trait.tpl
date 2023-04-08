@@ -271,8 +271,8 @@ trait softwareregistry_wordpress
 			$code 	= $result->get_error_data() ?: [];
 			$code	= $code->status ?? $result->get_error_code();
 			$msg 	= $result->get_error_message();
-			$error 	= json_decode('{"status":{"code":"'.$code.'","message":"'.$msg.'"},'.
-								 '"error":{"code":"'.$code.'","message":"'.$msg.'"}}');
+			$error 	= json_decode('{"status":{"code":"'.$code.'","message":"'.addslashes($msg).'"},'.
+								 '"error":{"code":"'.$code.'","message":"'.addslashes($msg).'"}}');
 
 			/**
 			 * action {productid}_api_remote_error

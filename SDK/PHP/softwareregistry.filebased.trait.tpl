@@ -329,20 +329,18 @@ trait softwareregistry_filebased
 		$code	= curl_getinfo($ch,CURLINFO_HTTP_CODE);
 
 		if (empty($result)) {
-			$error = [$code,curl_error($ch)];
+			$error = [$code,curl_error($ch),$code,curl_error($ch)];
 		} else {
 			$body = json_decode($result);
 			if (isset($body->code) && isset($body->message)) {
-				$error = [$code,$body->message];
+				$error = [$code,curl_error($ch),$body->code,$body->message];
 			}
 		}
 
 		if ($error)
 		{
-			$result = json_decode($result);
-			$msg	= $result->message ?? $error[1];
-			$error 	= json_decode('{"status":{"code":"'.$error[0].'","message":"'.$error[1].'"},'.
-								 '"error":{"code":"'.$error[0].'","message":"'.$msg.'"}}');
+			$error 	= json_decode('{"status":{"code":"'.$error[0].'","message":"'.addslashes($error[1]).'"},'.
+								 '"error":{"code":"'.$error[2].'","message":"'.addslashes($error[3]).'"}}');
 			/**
 			 * callback {productid}_api_remote_error
 			 * @param	object {status:{}, error: {}}

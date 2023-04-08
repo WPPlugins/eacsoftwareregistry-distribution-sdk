@@ -1,8 +1,8 @@
 === {eac}SoftwareRegistry Distribution SDK ===
 Plugin URI:         https://swregistry.earthasylum.com/software-registry-sdk/
 Author:             [EarthAsylum Consulting](https://www.earthasylum.com)
-Stable tag:         1.0.6
-Last Updated:       15-Nov-2022
+Stable tag:         1.0.7
+Last Updated:       08-Apr-2023
 Requires at least:  5.5.0
 Tested up to:       6.2
 Requires PHP:       7.2
@@ -416,6 +416,10 @@ You should receive a copy of the GNU General Public License along with this prog
 
 
 == Changelog ==
+
+= Version 1.0.7 – April 8, 2022 =
+
++	Fixed encoding of response error message in api call traits.
 
 = Version 1.0.6 – November 15, 2022 =
 

@@ -5,14 +5,14 @@
  * @category	WordPress Plugin
  * @package		{eac}SoftwareRegistry Distribution SDK
  * @author		Kevin Burkholder <KBurkholder@EarthAsylum.com>
- * @copyright	Copyright (c) 2022 EarthAsylum Consulting <www.earthasylum.com>
+ * @copyright	Copyright (c) 2023 EarthAsylum Consulting <www.earthasylum.com>
  * @version		1.x
  * @uses		{eac}SoftwareRegistry
  *
  * @wordpress-plugin
  * Plugin Name:	        {eac}SoftwareRegistry Distribution SDK
  * Description:	        Software Registration Server Distribution SDK - generate custom PHP packages that can be include in your project to register your product with your registration server.
- * Version:	            1.0.6
+ * Version:	            1.0.7
  * Requires at least:   5.5.0
  * Tested up to:        6.2
  * Requires PHP:        7.2
