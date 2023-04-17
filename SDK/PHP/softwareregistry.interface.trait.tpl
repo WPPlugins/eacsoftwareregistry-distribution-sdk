@@ -213,7 +213,7 @@ trait softwareregistry_interface
 			if (!empty($registrationValues))
 			{
 				$apiParams = array_merge( ['registry_key' => $registrationKey], $registrationValues );
-				$response = $this->registryApiRequest('revise', $apiParams);
+				$response = $this->registryApiRequest('refresh', $apiParams);
 			}
 			else
 			{
@@ -227,6 +227,8 @@ trait softwareregistry_interface
 					continue;
 				}
 				if ($response->error->code != '410' && $currentRegistry) {
+					$currentRegistry->status = $response->status;
+					$currentRegistry->error  = $response->error;
 					return $currentRegistry;
 				}
 				// registration not found (deleted from server)
@@ -290,18 +292,16 @@ trait softwareregistry_interface
 				$apiKey = $this->getApiCreateKey();
 				$method = 'PUT';
 				break;
-			case 'activate':
-			case 'renew':
-			case 'revise':
-				$apiKey = $this->getApiUpdateKey();
-				$method = (count($params) > 1) ? 'POST' : 'GET';
-				break;
 			case 'deactivate':
 				$apiKey = $this->getApiUpdateKey();
 				$method = 'DELETE';
 				break;
 			case 'verify':
 				$apiKey = $this->getApiReadKey();
+				$method = (count($params) > 1) ? 'POST' : 'GET';
+				break;
+			default:
+				$apiKey = $this->getApiUpdateKey();
 				$method = (count($params) > 1) ? 'POST' : 'GET';
 				break;
 		}

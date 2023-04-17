@@ -255,7 +255,7 @@ trait softwareregistry_wordpress
 		/**
 		 * filter {productid}_api_remote_request
 		 * @param	array $request ['method'=>, 'timeout'=>, 'redirection'=>, 'sslverify'=>, 'headers'=>, 'body'=>]
-		 * @param	string $endpoint create, activate, deactivate, verify, revise
+		 * @param	string $endpoint create, activate, deactivate, verify, refresh, revise
 		 * @return	array request body
 		 */
 		$request = \apply_filters(self::SOFTWARE_REGISTRY_PRODUCTID.'_api_remote_request', $request, $endpoint);
@@ -278,7 +278,7 @@ trait softwareregistry_wordpress
 			 * action {productid}_api_remote_error
 			 * @param	object {status:{}, error: {}}
 			 * @param	array $request ['method'=>, 'timeout'=>, 'redirection'=>, 'sslverify'=>, 'headers'=>, 'body'=>]
-			 * @param	string $endpoint create, activate, deactivate, verify, revise
+			 * @param	string $endpoint create, activate, deactivate, verify, refresh, revise
 			 */
 			\do_action(self::SOFTWARE_REGISTRY_PRODUCTID.'_api_remote_error', $error, $request, $endpoint);
 
@@ -291,14 +291,14 @@ trait softwareregistry_wordpress
 		 * action {productid}_api_remote_response
 		 * @param	array $body response body
 		 * @param	array $request ['method'=>, 'timeout'=>, 'redirection'=>, 'sslverify'=>, 'headers'=>, 'body'=>]
-		 * @param	string $endpoint create, activate, deactivate, verify, revise
+		 * @param	string $endpoint create, activate, deactivate, verify, refresh, revise
 		 */
 		\do_action(self::SOFTWARE_REGISTRY_PRODUCTID.'_api_remote_response', $body, $request, $endpoint);
 		/**
 		 * action {productid}_api_remote_$endpoint
 		 * @param	array $body response body
 		 * @param	array $request ['method'=>, 'timeout'=>, 'redirection'=>, 'sslverify'=>, 'headers'=>, 'body'=>]
-		 * @param	string $endpoint create, activate, deactivate, verify, revise
+		 * @param	string $endpoint create, activate, deactivate, verify, refresh, revise
 		 */
 		\do_action(self::SOFTWARE_REGISTRY_PRODUCTID.'_api_remote_'.$endpoint, $body, $request, $endpoint);
 

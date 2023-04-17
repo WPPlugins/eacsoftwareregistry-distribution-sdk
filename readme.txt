@@ -1,8 +1,8 @@
 === {eac}SoftwareRegistry Distribution SDK ===
 Plugin URI:         https://swregistry.earthasylum.com/software-registry-sdk/
 Author:             [EarthAsylum Consulting](https://www.earthasylum.com)
-Stable tag:         1.0.7
-Last Updated:       08-Apr-2023
+Stable tag:         1.0.8
+Last Updated:       17-Apr-2023
 Requires at least:  5.5.0
 Tested up to:       6.2
 Requires PHP:       7.2
@@ -134,9 +134,10 @@ Deactivate an existing registration...
 
     $response = $this->registryApiRequest('deactivate',['registry_key' => '<registrationKeyValue>']);
 
-Verify/Refresh an existing registration...
+Verify or Refresh an existing registration...
 
     $response = $this->registryApiRequest('verify',['registry_key' => '<registrationKeyValue>']);
+    $response = $this->registryApiRequest('refresh',$apiParams);
 
 Revise an existing registration...
 
@@ -257,23 +258,23 @@ In WordPresss, there are several actions and filters, for file based projects th
 
      filter/callback: (your_productid)_api_remote_request( $request, $endpoint )
         @param  array $request ['method'=>, 'timeout'=>, 'redirection'=>, 'sslverify'=>, 'headers'=>, 'body'=>]
-        @param  string $endpoint create, activate, deactivate, verify, revise
+        @param  string $endpoint create, activate, deactivate, verify, refresh, revise
         @return array request body
 
      action/callback: (your_productid)_api_remote_response( $body, $request, $endpoint )
         @param  array $body response body
         @param  array $request ['method'=>, 'timeout'=>, 'redirection'=>, 'sslverify'=>, 'headers'=>, 'body'=>]
-        @param  string $endpoint create, activate, deactivate, verify, revise
+        @param  string $endpoint create, activate, deactivate, verify, refresh, revise
 
      action/callback: (your_productid)_api_remote_$endpoint( $body, $request, $endpoint )
         @param  array $body response body
         @param  array $request ['method'=>, 'timeout'=>, 'redirection'=>, 'sslverify'=>, 'headers'=>, 'body'=>]
-        @param  string $endpoint create, activate, deactivate, verify, revise
+        @param  string $endpoint create, activate, deactivate, verify, refresh, revise
 
      action/callback: (your_productid)_api_remote_error( $error, $request, $endpoint )
         @param  object $error {status:{}, error: {}}
         @param  array $request ['method'=>, 'timeout'=>, 'redirection'=>, 'sslverify'=>, 'headers'=>, 'body'=>]
-        @param  string $endpoint create, activate, deactivate, verify, revise
+        @param  string $endpoint create, activate, deactivate, verify, refresh, revise
 
      action/callback: (your_productid)_update_registration($registration)
         @param  array $registration registration object
@@ -416,6 +417,11 @@ You should receive a copy of the GNU General Public License along with this prog
 
 
 == Changelog ==
+
+= Version 1.0.8 – April 17, 2022 =
+
++	Added 'refresh' api call like 'verify', with update parameters.
++	Retains current registration if api call fails (non-200 status).
 
 = Version 1.0.7 – April 8, 2022 =
 
