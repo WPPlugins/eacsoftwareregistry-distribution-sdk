@@ -1,16 +1,17 @@
 === {eac}SoftwareRegistry Distribution SDK ===
 Plugin URI:         https://swregistry.earthasylum.com/software-registry-sdk/
 Author:             [EarthAsylum Consulting](https://www.earthasylum.com)
-Stable tag:         1.0.8
-Last Updated:       17-Apr-2023
+Stable tag:         1.0.9
+Last Updated:       08-Jun-2023
 Requires at least:  5.5.0
-Tested up to:       6.2
+Tested up to:       6.5
 Requires PHP:       7.2
 Contributors:       kevinburkholder
 License:            GPLv3 or later
 License URI:        https://www.gnu.org/licenses/gpl.html
 Tags:               software registration, software registry, software license, license manager, registration API, registration SDK, {eac}SoftwareRegistry
-WordPress URI:		https://wordpress.org/plugins/eacsoftwareregistry-distribution-sdk
+WordPress URI:      https://wordpress.org/plugins/eacsoftwareregistry-distribution-sdk
+Github URI:         https://github.com/EarthAsylum/eacsoftwareregistry-distribution-sdk
 
 {eac}SoftwareRegistry Distribution SDK for the Software Registration Server - Implementing the Software Registry SDK Package.
 
@@ -26,18 +27,18 @@ The SDK provides most of the PHP code you will need to implement the Application
 
 Included with the Software Registration SDK package...
 
-+   (your_productid)_registration.(wordpress_or_filebased).trait.php
-+   (your_productid)_registration.includes.php
-+   (your_productid)_registration.interface.php
-+   (your_productid)_registration.interface.trait.php
-+   (your_productid)_registration.refresh.php
++   `(your_productid)_registration.(wordpress_or_filebased).trait.php`
++   `(your_productid)_registration.includes.php`
++   `(your_productid)_registration.interface.php`
++   `(your_productid)_registration.interface.trait.php`
++   `(your_productid)_registration.refresh.php`
 
 
 = Software Registry Implementation =
 
 After extracting the `(your_productid)_registration.zip` file, move the `(your_productid)_registration` folder to your project.
 
-In your project or class file, include '(your_productid)_registration/(your_productid)_registration.includes.php' to load the required interface and traits.
+In your project or class file, include `(your_productid)_registration/(your_productid)_registration.includes.php` to load the required interface and traits.
 
 Your class file must then:
 
@@ -152,7 +153,7 @@ The API response is a standard object. status->code is an http status, 200 indic
         'code'                  -> 200,             // HTTP status code
         'message'               -> '(action) ok'    // (action) = 'create', 'activate', 'deactivate', 'verify', 'revise'
     ),
-    registration =>
+    registration ->
     (
         'registry_key'          -> string           // UUID,
         'registry_status'       -> string,          // 'pending', 'trial', 'active', 'inactive', 'expired', 'terminated', 'invalid'
@@ -319,7 +320,7 @@ Example:
 
 **For Other File Based Projects**
 
-The `scheduleRegistryRefresh()` method in (your_productid)_registration.filebased.trait.php is called to schedule the next registration refresh. This method can be modified to schedule a cron event to execute the refresh at a future time. The scheduled event may run `(your_productid)_registration.refresh.php <registrationKeyValue>` from the command line to refresh the registration.
+The `scheduleRegistryRefresh()` method in `(your_productid)_registration.filebased.trait.php` is called to schedule the next registration refresh. This method can be modified to schedule a cron event to execute the refresh at a future time. The scheduled event may run `(your_productid)_registration.refresh.php <registrationKeyValue>` from the command line to refresh the registration.
 
 When left as is, the `checkRegistryRefreshEvent()` method uses the key file to check for a needed registration refresh.
 
@@ -387,7 +388,7 @@ Options for this extension will be added to the *Software Registry » Settings �
 == Screenshots ==
 
 1. {eac}SoftwareRegistry Distribution
-![{eac}SoftwareRegistry Distribution](https://ps.w.org/eacsoftwareregistry-distribution-sdk/assets/screenshot-1.png))
+![{eac}SoftwareRegistry Distribution](https://ps.w.org/eacsoftwareregistry-distribution-sdk/assets/screenshot-1.png)
 
 2. UI Example 1 (Activate/Register):
 ![Software Registration](https://ps.w.org/eacsoftwareregistry-distribution-sdk/assets/screenshot-2.png)
@@ -407,7 +408,7 @@ Options for this extension will be added to the *Software Registry » Settings �
 
 == Copyright ==
 
-= Copyright © 2019-2022, EarthAsylum Consulting, distributed under the terms of the GNU GPL. =
+= Copyright © 2019-2023, EarthAsylum Consulting, distributed under the terms of the GNU GPL. =
 
 This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
 
@@ -418,48 +419,52 @@ You should receive a copy of the GNU General Public License along with this prog
 
 == Changelog ==
 
-= Version 1.0.8 – April 17, 2022 =
+= Version 1.0.9 – June 6, 2023 =
 
-+	Added 'refresh' api call like 'verify', with update parameters.
-+	Retains current registration if api call fails (non-200 status).
++   Removed unnecessary plugin_update_notice trait.
 
-= Version 1.0.7 – April 8, 2022 =
+= Version 1.0.8 – April 17, 2023 =
 
-+	Fixed encoding of response error message in api call traits.
++   Added 'refresh' api call like 'verify', with update parameters.
++   Retains current registration if api call fails (non-200 status).
+
+= Version 1.0.7 – April 8, 2023 =
+
++   Fixed encoding of response error message in api call traits.
 
 = Version 1.0.6 – November 15, 2022 =
 
-+	Updated for {eac}SoftwareRegistry v1.2 and {eac}Doojigger v2.0.
-+	Uses 'options_settings_page' action to register options.
-+	Moved plugin_action_links_ hook to eacSoftwareRegistry_load_extensions filter.
-+	Improved plugin loader and updater.
++   Updated for {eac}SoftwareRegistry v1.2 and {eac}Doojigger v2.0.
++   Uses 'options_settings_page' action to register options.
++   Moved plugin_action_links_ hook to eacSoftwareRegistry_load_extensions filter.
++   Improved plugin loader and updater.
 
 = Version 1.0.5 – October 23, 2022 =
 
-+	Fixed slug name in WordPress trait.
-+	Fix potential PHP notice in interface.trait on registry api error.
-+	Lowered API timeout to 6 seconds.
-+	Added API retry on http status 408.
++   Fixed slug name in WordPress trait.
++   Fix potential PHP notice in interface.trait on registry api error.
++   Lowered API timeout to 6 seconds.
++   Added API retry on http status 408.
 
 = Version 1.0.4 – September 24, 2022 =
 
-+	Fixed potential PHP notice on load (plugin_action_links_).
++   Fixed potential PHP notice on load (plugin_action_links_).
 +   Added upgrade notice trait for plugins page.
-+	Fixed pattern attribute.
++   Fixed pattern attribute.
 
 = Version 1.0.3 – September 10, 2022 =
 
-+	Fix validation attributes on input fields.
++   Fix validation attributes on input fields.
 
 = Version 1.0.2 – August 28, 2022 =
 
-+	Updated to / Requires {eac}Doojigger 1.2.0
-+	Added 'Settings', 'Docs' and 'Support' links on plugins page.
++   Updated to / Requires {eac}Doojigger 1.2.0
++   Added 'Settings', 'Docs' and 'Support' links on plugins page.
 
 = Version 1.0.1 – July 14, 2022 =
 
 +   Cosmetic changes for WordPress submission.
-+	Renamed SDK .php files to .tpl to prevent SVN pre-compile errors.
++   Renamed SDK .php files to .tpl to prevent SVN pre-compile errors.
 
 = Version 1.0.0 – May 4, 2022 =
 

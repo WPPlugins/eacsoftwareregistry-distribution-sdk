@@ -7,17 +7,12 @@ namespace EarthAsylumConsulting\Extensions;
  * @category	WordPress Plugin
  * @package		{eac}SoftwareRegistry
  * @author		Kevin Burkholder <KBurkholder@EarthAsylum.com>
- * @copyright	Copyright (c) 2022 EarthAsylum Consulting <www.earthasylum.com>
+ * @copyright	Copyright (c) 2023 EarthAsylum Consulting <www.earthasylum.com>
  * @version		1.x
  */
 
 class eacSoftwareRegistry_distribution_SDK extends \EarthAsylumConsulting\abstract_extension
 {
-	/**
- 	 * @trait methods for plugin upgrade notice
- 	 */
-	use \EarthAsylumConsulting\Traits\plugin_update_notice;
-
 	/**
  	 * @trait methods for creating zip archive
  	 */
@@ -26,7 +21,7 @@ class eacSoftwareRegistry_distribution_SDK extends \EarthAsylumConsulting\abstra
 	/**
 	 * @var string extension version
 	 */
-	const VERSION	= '22.1115.1';
+	const VERSION	= '23.0608.1';
 
 
 	/**
