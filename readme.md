@@ -7,12 +7,13 @@
 
 Plugin URI:         https://swregistry.earthasylum.com/software-registry-sdk/  
 Author:             [EarthAsylum Consulting](https://www.earthasylum.com)  
-Stable tag:         1.1.1  
-Last Updated:       23-Nov-2024  
+Stable tag:         1.1.2  
+Last Updated:       19-Apr-2025  
 Requires at least:  5.8  
 Tested up to:       6.7  
 Requires PHP:       7.4  
 Contributors:       [kevinburkholder](https://profiles.wordpress.org/kevinburkholder)  
+Donate link:        https://github.com/sponsors/EarthAsylum  
 License:            GPLv3 or later  
 License URI:        https://www.gnu.org/licenses/gpl.html  
 Tags:               software registration, software registry, software license, license manager, registration API, registration SDK, {eac}SoftwareRegistry  
