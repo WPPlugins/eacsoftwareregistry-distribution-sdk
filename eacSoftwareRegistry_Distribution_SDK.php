@@ -16,7 +16,7 @@ namespace EarthAsylumConsulting;
  * @wordpress-plugin
  * Plugin Name:	        {eac}SoftwareRegistry Distribution SDK
  * Description:	        Software Registration Server Distribution SDK - generate custom PHP packages that can be include in your project to register your product with your registration server.
- * Version:	            1.2.1
+ * Version:	            1.2.2
  * Requires at least:   5.9
  * Requires PHP:        8.2
  * Plugin URI:        	https://swregistry.earthasylum.com/software-registry-sdk/

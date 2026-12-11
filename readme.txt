@@ -1,10 +1,10 @@
 === {eac}SoftwareRegistry Distribution SDK ===
 Plugin URI:         https://swregistry.earthasylum.com/software-registry-sdk/
 Author:             [EarthAsylum Consulting](https://www.earthasylum.com)
-Stable tag:         1.2.1
-Last Updated:       19-Nov-2026
+Stable tag:         1.2.2
+Last Updated:       11-Dec-2026
 Requires at least:  5.9
-Tested up to:       7.1
+Tested up to:       7.2
 Requires PHP:       8.2
 Contributors:       KevinBurkholder
 Donate link:        https://github.com/sponsors/EarthAsylum
@@ -442,6 +442,11 @@ You should receive a copy of the GNU General Public License along with this prog
 
 
 == Changelog ==
+
+= Version 1.2.2 – December 11, 2026 =
+
++	Compatible with WordPress 7.2.
++	Using WordPress icon library via eacDoojigger `dash_to_svg()`.
 
 = Version 1.2.1 – November 19, 2026 =
 

@@ -22,7 +22,7 @@ class eacSoftwareRegistry_distribution_SDK extends \EarthAsylumConsulting\abstra
 	/**
 	 * @var string extension version
 	 */
-	const VERSION	= '26.1119.1';
+	const VERSION	= '26.1211.1';
 
 
 	/**
@@ -64,7 +64,7 @@ class eacSoftwareRegistry_distribution_SDK extends \EarthAsylumConsulting\abstra
 				[
 					'_distribute_display'	=> array(
 										'type'		=> 	'display',
-										'label'		=> 	'<span class="dashicons dashicons-info-outline"></span>',
+										'label'		=> 	$this->dash_to_svg('<span class="dashicons dashicons-info-outline">',28).'</span>',
 										'default'	=>	'Using the PHP Software Registry distribution SDK, '.
 														'we can generate a custom PHP package that you can include in your project to register your product with your registration server. '.
 														'In many cases, only a small amount of code will need to be added to your project with this package.',
@@ -123,7 +123,7 @@ class eacSoftwareRegistry_distribution_SDK extends \EarthAsylumConsulting\abstra
 				}
 				$downloads[ '_dl_display']	= array(
 										'type'		=> 	'display',
-										'label'		=> 	'<span class="dashicons dashicons-info-outline"></span>',
+										'label'		=> 	$this->dash_to_svg('<span class="dashicons dashicons-info-outline">',28).'</span>',
 										'default'	=>	"After downloading (and extracting) your distribution file, ".
 														"move the folder to your project and see the package readme.md file for implementation instructions. ",
 									);
@@ -138,7 +138,7 @@ class eacSoftwareRegistry_distribution_SDK extends \EarthAsylumConsulting\abstra
 				[
 					'_distribute_display'	=> array(
 										'type'		=> 	'display',
-										'label'		=> 	'<span class="dashicons dashicons-info-outline"></span>',
+										'label'		=> 	$this->dash_to_svg('<span class="dashicons dashicons-info-outline">',28).'</span>',
 										'default'	=>	'Unable to use the Software Registry distribution SDK '.
 														'to generate a custom registration package because we do not have write access to the SDK folder.'
 									),
